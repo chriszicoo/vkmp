@@ -1,12 +1,8 @@
 (function () {
   "use strict";
 
-  console.log("[portfolio] script.js loaded, running setup...");
-
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Runs fn immediately. If it throws, the error is logged with a clear
-  // label instead of silently breaking every feature defined after it.
   function safe(label, fn) {
     try {
       fn();
@@ -70,23 +66,17 @@
         var current = document.documentElement.getAttribute("data-theme") || "dark";
         var next = current === "dark" ? "light" : "dark";
         document.documentElement.setAttribute("data-theme", next);
-        try { localStorage.setItem("theme", next); } catch (e) { /* storage unavailable, theme just won't persist */ }
+        try { localStorage.setItem("theme", next); } catch (e) {}
         syncToggleState();
       });
     });
 
-    // Smooth color transitions for theme switches, enabled only after the
-    // first paint has settled so the initial page load never animates.
     window.setTimeout(function () {
       document.documentElement.classList.add("theme-ready");
     }, 80);
   });
 
-  /* ---------- Typewriter reveal for headings ----------
-     The hero comment line types first, then the hero heading, then the
-     buttons/stats cascade in once that's done. Every other section
-     heading types the first time it scrolls into view. Each element
-     only ever plays its animation once per page load. */
+  /* ---------- Typewriter reveal for headings ---------- */
 
   safe("heading typewriter", function () {
     var heroCommentEl = document.querySelector(".hero-comment");
@@ -96,8 +86,6 @@
     var heroActionsEl = document.querySelector(".hero-actions");
     var heroFactsEl = document.querySelector(".hero-facts");
 
-    // Clear every target up front (synchronously) so nothing flashes its
-    // full text before its turn to type comes up.
     if (heroTitleEl) {
       heroTitleEl.dataset.fullText = heroTitleEl.textContent;
       heroTitleEl.textContent = "";
@@ -114,8 +102,6 @@
       if (heroFactsEl) heroFactsEl.style.animationDelay = (base + 0.32).toFixed(2) + "s";
     }
 
-    // For headings: a small inline cursor span is inserted and removed
-    // once typing finishes.
     function typeHeading(el, speed, onDone) {
       var text = el.dataset.fullText || el.textContent;
       el.dataset.fullText = text;
@@ -141,9 +127,6 @@
       step();
     }
 
-    // For the comment line: it already has a CSS blinking cursor (::after)
-    // that naturally tracks the end of the text as it grows, so no extra
-    // cursor element is needed here.
     function typeComment(el, speed, onDone) {
       var text = el.dataset.fullText || el.textContent;
       el.dataset.fullText = text;
@@ -162,7 +145,6 @@
       step();
     }
 
-    // Hero sequence: comment, then heading, then the rest cascades in.
     if (heroCommentEl && heroTitleEl) {
       typeComment(heroCommentEl, 30, function () {
         typeHeading(heroTitleEl, 55, scheduleHeroFollowUps);
@@ -173,8 +155,6 @@
       typeComment(heroCommentEl, 30);
     }
 
-    // Every other section heading types once, the first time it scrolls
-    // into view.
     if (sectionHeadings.length) {
       if ("IntersectionObserver" in window) {
         var headingObserver = new IntersectionObserver(
@@ -193,12 +173,6 @@
         sectionHeadings.forEach(function (el) { el.textContent = el.dataset.fullText || el.textContent; });
       }
     }
-
-    console.log(
-      "[portfolio] typewriter set up — comment:", !!heroCommentEl,
-      "hero:", !!heroTitleEl,
-      "section headings:", sectionHeadings.length
-    );
   });
 
   /* ---------- Scroll-spy navigation ---------- */
@@ -240,7 +214,6 @@
       sections.forEach(function (s) { spy.observe(s); });
     }
 
-    // Avoid a flash of no active state before the first observer callback fires
     if (navLinks.length) {
       navLinks[0].classList.add("active");
       moveIndicator(navLinks[0]);
@@ -380,7 +353,7 @@
     }
   });
 
-  /* ---------- Subtle 3D tilt on cards (desktop, non-touch only) ---------- */
+  /* ---------- Subtle 3D tilt on cards ---------- */
 
   safe("card tilt", function () {
     var supportsHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -445,7 +418,6 @@
     });
   });
 
-
   /* ---------- Live commission status ---------- */
 
   safe("commission status", function () {
@@ -461,6 +433,4 @@
       label.textContent = COMMISSION_STATUS.text;
     }
   });
-
-  console.log("[portfolio] setup complete");
 })();

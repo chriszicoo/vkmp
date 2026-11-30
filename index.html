@@ -6,7 +6,10 @@
 <title>vkmp — Roblox Developer</title>
 <meta name="description" content="vkmp is a Roblox developer with 3+ years of Luau scripting experience, building gameplay systems, backend architecture, and clean, maintainable code.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=6">
 <script>
 (function () {
   try {
@@ -30,12 +33,10 @@
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-head">
     <div class="brand">
-      <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
-        <rect width="32" height="32" rx="7" fill="#000000" stroke="#111318" stroke-width="2"/>
-        <rect x="2" y="2" width="28" height="28" rx="5" fill="#090B0F"/>
-        <path d="M7 6.5 L12.5 6.5 L17 22 L14 24.5 Z" fill="#E8A33D"/>
-        <path d="M25 6.5 L19.5 6.5 L15.5 19.5 L18 22 Z" fill="#5FC7C0"/>
-        <path d="M14.5 24.5 L16 26 L17.5 24.5 L16 23 Z" fill="#E7E2D6"/>
+      <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="7" fill="#06080D" stroke="#212A3E" stroke-width="2"/>
+        <rect x="2" y="2" width="28" height="28" rx="5" fill="#090C12"/>
+        <path d="M7.5 7 L12.8 7 L16 19.2 L19.2 7 L24.5 7 L18.4 25.5 L13.6 25.5 Z" fill="#38BDF8"/>
       </svg>
       <span class="sidebar-head-name">vkmp<span class="dim">.dev</span></span>
     </div>
@@ -84,18 +85,60 @@
 <main class="main">
 
   <section id="top" class="hero">
-    <p class="hero-comment">-- roblox developer, luau scripter</p>
-    <h1 class="hero-title" id="heroTitle">I build reliable systems for Roblox games.</h1>
-    <p class="hero-sub">I'm vkmp, a Roblox developer with 3+ years of experience in Luau. I focus on gameplay systems, backend development, and writing clean code that's easy to build on. Send me your project and I'll tell you honestly what it needs.</p>
-    <div class="hero-actions">
-      <a href="#work" class="btn btn-primary">View my work</a>
-      <a href="#contact" class="btn btn-outline">Get in touch</a>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="hero-comment">Luau · Gameplay systems · Roblox</p>
+        <h1 class="hero-title" id="heroTitle">I build reliable systems for Roblox games.</h1>
+        <p class="hero-sub">I'm vkmp, a Roblox developer with 3+ years of experience in Luau. I focus on gameplay systems, backend development, and writing clean code that's easy to build on. Send me your project and I'll tell you honestly what it needs.</p>
+        <div class="hero-actions">
+          <a href="#work" class="btn btn-primary">View my work</a>
+          <a href="#contact" class="btn btn-outline">Get in touch</a>
+        </div>
+        <ul class="hero-facts">
+          <li><span class="fact-num">3+</span><span class="fact-label">years scripting in Luau</span></li>
+          <li><span class="fact-num">Client / server</span><span class="fact-label">secure architecture by default</span></li>
+          <li><span class="fact-num">Modular</span><span class="fact-label">code built to be extended, not rewritten</span></li>
+        </ul>
+      </div>
+
+      <div class="code-window" aria-label="Lockpick server validation Luau example">
+        <div class="code-header">
+          <div class="code-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="code-filename">LockpickHandler.server.luau</span>
+        </div>
+        <pre class="code-body"><code><span class="tok-cmt">--!strict</span>
+<span class="tok-cmt">-- Server validates cylinder angle, tension stress &amp; pick durability.</span>
+<span class="tok-kw">local</span> Remotes = <span class="tok-fn">require</span>(script.Parent.Remotes)
+
+<span class="tok-kw">local</span> SWEET_TOLERANCE = <span class="tok-num">6</span>
+<span class="tok-kw">local</span> MAX_STRESS = <span class="tok-num">1.0</span>
+<span class="tok-kw">local</span> sessions: { [Player]: { sweetAngle: <span class="tok-fn">number</span>, stress: <span class="tok-fn">number</span> } } = {}
+
+Remotes.AttemptTurn.OnServerEvent:<span class="tok-fn">Connect</span>(<span class="tok-kw">function</span>(player, angle, dt)
+	<span class="tok-kw">local</span> state = sessions[player]
+	<span class="tok-kw">if not</span> state <span class="tok-kw">or</span> <span class="tok-fn">typeof</span>(angle) ~= <span class="tok-str">"number"</span> <span class="tok-kw">then return end</span>
+
+	<span class="tok-kw">local</span> tool = player.Character <span class="tok-kw">and</span> player.Character:<span class="tok-fn">FindFirstChild</span>(<span class="tok-str">"Lockpick"</span>)
+	<span class="tok-kw">if not</span> tool <span class="tok-kw">then return end</span>
+
+	<span class="tok-kw">local</span> delta = <span class="tok-fn">math.abs</span>(angle - state.sweetAngle)
+	<span class="tok-kw">if</span> delta &lt;= SWEET_TOLERANCE <span class="tok-kw">then</span>
+		sessions[player] = <span class="tok-kw">nil</span>
+		Remotes.Unlocked:<span class="tok-fn">FireClient</span>(player, <span class="tok-kw">true</span>)
+	<span class="tok-kw">else</span>
+		state.stress += <span class="tok-fn">math.clamp</span>(dt, <span class="tok-num">0</span>, <span class="tok-num">0.2</span>) * (delta / <span class="tok-num">45</span>)
+		<span class="tok-kw">if</span> state.stress &gt;= MAX_STRESS <span class="tok-kw">then</span>
+			tool:<span class="tok-fn">Destroy</span>()
+			sessions[player] = <span class="tok-kw">nil</span>
+			Remotes.PickBroken:<span class="tok-fn">FireClient</span>(player)
+		<span class="tok-kw">end</span>
+	<span class="tok-kw">end</span>
+<span class="tok-kw">end</span>)</code></pre>
+        <div class="code-footer">Example from my lockpicking system with server-side validation.</div>
+      </div>
     </div>
-    <ul class="hero-facts">
-      <li><span class="fact-num">3+</span><span class="fact-label">years scripting in Luau</span></li>
-      <li><span class="fact-num">Client / server</span><span class="fact-label">secure architecture by default</span></li>
-      <li><span class="fact-num">Modular</span><span class="fact-label">code built to be extended, not rewritten</span></li>
-    </ul>
   </section>
 
   <section id="why" class="section">
@@ -312,6 +355,6 @@
 </main>
 
 <script src="videos-data.js"></script>
-<script src="script.js?v=4"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>
