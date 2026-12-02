@@ -13,6 +13,13 @@ const COMMISSION_STATUS = {
 
 const VIDEOS = [
   {
+    title: "Combat System",
+    description: "Modular R6 combat and movement system featuring a 5-hit M1 combo, guard-breaking heavy slam, timed parry and posture mechanics, directional hit reactions, and 4-directional dashes with i-frames. Built with server-validated hitboxes, hit-stop, dynamic VFX, and a custom HUD.",
+    tags: ["Combat", "Movement", "Server Validation"],
+    type: "file",
+    src: "combat.mp4"
+  },
+  {
     title: "Quest System",
     description: "A quest and dialogue system where a farmer NPC gives the player a job to collect apples for a payout. Quest progress and rewards are saved through DataStores so nothing resets between sessions.",
     tags: ["Quest", "NPCs", "Datastores"],
