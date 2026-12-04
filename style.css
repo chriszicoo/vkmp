@@ -80,6 +80,79 @@ body {
   pointer-events: none;
 }
 
+
+/* ---------- Top "Time for me" Qatar Bar ---------- */
+
+.top-time-bar {
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-w);
+  right: 0;
+  height: 40px;
+  z-index: 35;
+  background: rgba(9, 12, 18, 0.84);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+}
+
+[data-theme="light"] .top-time-bar {
+  background: rgba(248, 250, 252, 0.88);
+}
+
+.top-time-bar-inner {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 clamp(28px, 4vw, 56px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.time-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.time-bar-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.75);
+  flex-shrink: 0;
+}
+
+.time-bar-icon {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.time-bar-label {
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.time-bar-value {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+
 /* ---------- Blueprint Dot-Grid Background ---------- */
 
 .bg-grid {
@@ -324,7 +397,7 @@ p { margin: 0; }
   margin-left: var(--sidebar-w);
   width: calc(100% - var(--sidebar-w));
   max-width: var(--content-max);
-  padding: clamp(56px, 6vh, 88px) clamp(28px, 4vw, 56px) 60px;
+  padding: calc(40px + clamp(38px, 4.5vh, 62px)) clamp(28px, 4vw, 56px) 60px;
 }
 
 @media (min-width: 1540px) {
@@ -1865,7 +1938,30 @@ p { margin: 0; }
 }
 
 @media (max-width: 768px) {
-  .menu-toggle { display: flex; }
+  .top-time-bar {
+    left: 0;
+    height: 50px;
+  }
+
+  .top-time-bar-inner {
+    padding: 0 64px 0 22px;
+  }
+
+  .menu-toggle {
+    display: flex;
+    top: 8px;
+    right: 16px;
+    width: 34px;
+    height: 34px;
+    gap: 4px;
+  }
+
+  .menu-toggle span {
+    width: 16px;
+  }
+
+  .menu-toggle.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .menu-toggle.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
   .sidebar {
     transform: translateX(-100%);
@@ -1881,7 +1977,7 @@ p { margin: 0; }
   .main {
     margin-left: 0;
     width: 100%;
-    padding: 84px 22px 48px;
+    padding: 82px 22px 48px;
   }
 
   .hero-facts { grid-template-columns: 1fr; gap: 12px; }

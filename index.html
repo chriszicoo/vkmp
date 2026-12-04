@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=15">
 <script>
 (function () {
   try {
@@ -25,6 +25,16 @@
 <body>
 
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<header class="top-time-bar" aria-label="Local time">
+  <div class="top-time-bar-inner">
+    <div class="time-bar-left">
+      <span class="time-bar-dot" aria-hidden="true"></span>
+      <svg class="time-bar-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span class="time-bar-label">Time for me:</span>
+      <time class="time-bar-value" id="qatarTimeValue" aria-live="off">--:--:-- --</time>
+    </div>
+  </div>
+</header>
 <div class="bg-grid" aria-hidden="true"></div>
 
 <button id="menuToggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false">
@@ -442,6 +452,6 @@
 </div>
 
 <script src="videos-data.js?v=4"></script>
-<script src="script.js?v=12"></script>
+<script src="script.js?v=14"></script>
 </body>
 </html>

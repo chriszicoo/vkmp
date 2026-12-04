@@ -11,6 +11,60 @@
     }
   }
 
+  /* ---------- Live "Time for me" Qatar Clock (12-hour AM/PM) ---------- */
+
+  safe("qatar time bar", function () {
+    var timeEl = document.getElementById("qatarTimeValue");
+    if (!timeEl) return;
+
+    var formatter = null;
+    try {
+      formatter = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Qatar",
+        hour: "numeric",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+      });
+    } catch (e) {
+      formatter = null;
+    }
+
+    function formatQatarFallback(now) {
+      var qatarMs = now.getTime() + 3 * 60 * 60 * 1000;
+      var qDate = new Date(qatarMs);
+      var hours24 = qDate.getUTCHours();
+      var mins = String(qDate.getUTCMinutes()).padStart(2, "0");
+      var secs = String(qDate.getUTCSeconds()).padStart(2, "0");
+      var period = hours24 >= 12 ? "PM" : "AM";
+      var hours12 = hours24 % 12;
+      if (hours12 === 0) hours12 = 12;
+      return hours12 + ":" + mins + ":" + secs + " " + period;
+    }
+
+    function updateQatarClock() {
+      var now = new Date();
+      var formatted = "";
+      if (formatter) {
+        try {
+          formatted = formatter.format(now).replace(/\u202f/g, " ");
+        } catch (e) {
+          formatted = formatQatarFallback(now);
+        }
+      } else {
+        formatted = formatQatarFallback(now);
+      }
+      timeEl.textContent = formatted;
+      timeEl.setAttribute("datetime", now.toISOString());
+    }
+
+    updateQatarClock();
+    setInterval(updateQatarClock, 1000);
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) updateQatarClock();
+    });
+  });
+
   /* ---------- Top Telemetry Scroll Progress & Hero Glow Parallax ---------- */
 
   safe("scroll progress & parallax", function () {
